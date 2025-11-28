@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Website</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<div class="top-bar d-flex justify-content-between align-items-center px-4 py-2">
+    <p class="mb-0">Free Deliver Above 999</p>
+    <p class="mb-0">Get 25% Off for first order</p>
+    <p class="mb-0 call">Call-123-456-789</p>
+</div>
+
+<nav class="navbar bg-white py-3 px-3" style="border-top: 2px solid black;border-bottom: 2px solid black;">
+    <div class="container-fluid d-flex justify-content-between ">
+
+        <a class="navbar-brand " href="#">
+            <div class="logo-circle d-flex justify-content-center align-items-center">
+                <span class="logo-text">Bakery</span>
+            </div>
+        </a>
+
+        <div class="d-flex" style="flex-direction: column;">
+            <form class="mt-3 mb-3">
+                <div class="input-group search-wrapper mx-auto">
+                    <input type="text" class="form-control search-box" placeholder="Search product">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </form>
+
+            <ul class="nav justify-content-center menu-items">
+                <li class="nav-item"><a class="nav-link " href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="category.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+            </ul>
+        </div>
+        <div class="d-flex justify-content-center align-items-center">
+            <img src="images/pexels-cristian-rojas-8446838.png" alt="profileIcon" style="width: 80px;margin-right: 20px;cursor: pointer;" id="profileIcon">
+            <i class="bi bi-heart heart me-3 position-relative" onclick="window.location.href='wishlist.html'"><span class="notify-dot"></span></i>
+            <i class="bi bi-cart cart position-relative me-3" ><span class="notify-dot1"></span></i>
+            <i class="bi bi-bell bell" onclick="window.location.href='home.html'"></i>
+        </div>
+    </div>
+</nav>
+
+<div class="profile-dropdown" id="profileDropdown">
+  <h5 class="mb-3">My Accounts</h5>
+  <button onclick="goPersonal()">Personal Information</button>
+  <button onclick="window.location.href='myOrder.html'">My Order</button>
+  <button onclick="window.location.href='track.html'">Tracking Order</button>
+  <button onclick="window.location.href='password.html'">Password Manager</button>
+  <button onclick="window.location.href='logout.html'">Logout</button>
+</div>
+
+<script>
+    document.querySelectorAll(".heart").forEach(icon => {
+    icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".notify-dot");
+        dot.style.display = dot.style.display === "block" ? "none" : "block";
+    });
+    });
+
+    document.querySelectorAll(".cart").forEach(icon => {
+    icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".notify-dot1");
+        dot.style.display = dot.style.display === "block" ? "none" : "block";
+    });
+    });
+
+ if (window.location.pathname.includes("cart.html")) {
+        const cartIcon = document.querySelector(".cart");
+        if (cartIcon) {
+            const dot = cartIcon.querySelector(".notify-dot1");
+
+            dot.style.display = "block";
+        }
+    }
+
+    if (window.location.pathname.includes("wishlist.html")) {
+        const heartIcon = document.querySelector(".heart");
+        if (heartIcon) {
+            const dot = heartIcon.querySelector(".notify-dot");
+
+            dot.style.display = "block";
+        }
+    }
+
+    document.getElementById("profileIcon").addEventListener("click", () => {
+        document.getElementById("profileDropdown").style.display =
+        document.getElementById("profileDropdown").style.display === "block"
+        ? "none"
+        : "block";
+    });
+
+    document.addEventListener("click", (event) => {
+        const dropdown = document.getElementById("profileDropdown");
+        const icon = document.getElementById("profileIcon");
+
+        if (dropdown.style.display === "block" &&
+            !dropdown.contains(event.target) &&
+            !icon.contains(event.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+
+    function goPersonal() {
+        window.location.href = "profile.html";
+    }
+</script>
+
+<section id="categorySec">
+    <img src="images/Homemade pastries and cakes in pastry shop _ Premium AI-generated image 2.png" alt="img 1" class="img-fluid">
+</section>
+
+<section id="cakeSec" style="display: none;">
+    <img src="images/bdf507ec-3b3e-401b-809f-f6208aca79c8 2.png" alt="img2" class="img-fluid">
+</section>
+
+<div class="container-fluid py-4 my-5">
+    <h2 class="text-center fs-1" style="margin-bottom: 75px;" id="categoryHeading">Shop Categories</h2>
+    <h2 class="text-center fs-1" style="margin-bottom: 75px;display:none;" id="cakeHeading">Cake Menu Selection</h2>
+    <h2 class="text-center fs-1" style="margin-bottom: 75px;display:none;" id="cakeSelect">Birthday Cake Selection</h2>
+  <div class="row">
+
+    <aside class="col-lg-3 mb-4">
+      <div class="sidebar-box">
+        <h3 style="margin-bottom: 100px;font-size: 2.5rem;">Filter Options</h3>
+        
+      <div  id="categoryBox" style="background-color: white; border: 3px solid #e3d7d3;font-size: 1.5rem;margin-bottom: 100px;" class="p-3">
+        <h5 class="mt-3 fs-2 mb-3">Category</h5>
+        <div class="mt-2" >
+          <div class="form-check"><input type="checkbox" checked class="form-check-input categoryOpt"> Cakes</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input categoryOpt"> Pastries</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input categoryOpt"> Breads</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input categoryOpt"> Cookies & Biscuits</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input categoryOpt"> Seasonal Specials</div>
+        </div>
+        </div>
+        
+        <div style="background-color: white; border: 3px solid #e3d7d3;font-size: 1.5rem;margin-bottom: 100px;display: none;" class="p-2" id="cakesBox">
+        <h5 class="mt-3 fs-2 mb-3">Cakes</h5>
+        <div class="mt-2" >
+          <div class="form-check"><input type="checkbox" checked class="form-check-input cakesOpt"> Celebration & birthday cakes</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input cakesOpt"> Sponge cakes</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input cakesOpt"> Cheesecakes</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input cakesOpt"> Custom Layes Cakes</div>
+          
+        </div>
+        </div>
+
+        <h5 class="mt-5 fs-2 text-center">Price</h5>
+        <p class="text-muted fs-3 text-center">$56 - $345</p>
+        <input type="range" class="form-range" style="margin-bottom: 100px;">
+
+        <div style="background-color: white; border: 3px solid #e3d7d3;font-size: 1.5rem;margin-bottom: 100px;" class="p-3">
+        <h5 class="fs-2 mb-3">Maintenance</h5>
+        <div>
+          <div class="form-check"><input type="checkbox" checked class="form-check-input"> Low</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input"> High</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input"> Medium</div>
+          
+        </div>
+        </div>
+
+        <div style="background-color: white; border: 3px solid #e3d7d3;font-size: 1.5rem;margin-bottom: 100px;" class="p-5">
+        <h5 class="fs-2 mb-3">Availability</h5>
+        <div>
+          <div class="form-check"><input type="checkbox" class="form-check-input"> In Stock</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input"> Out of Stock</div>
+        </div>
+        </div>
+
+        <div style="background-color: white; border: 3px solid #e3d7d3;font-size: 1.5rem;margin-bottom: 100px;" class="p-3">
+        <h5 class="fs-2 mb-3">Ratings</h5>
+        <div>
+          <div class="form-check"><input type="checkbox" class="form-check-input"> 5 star</div>
+          <div class="form-check"><input type="checkbox" class="form-check-input"> 4 star & Above</div>
+        </div>
+        </div>
+        <div class="text-end mt-4">
+            <button class="btn btn-outline-dark fs-4" id="categorySubmit">Submit</button>
+        </div>
+
+      </div>
+    </aside>
+
+    <main class="col-lg-9" id="categoryRow">
+      <div class="row g-4" >
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/decorated doughnuts,food,gourmet desserts,donut… 1.png" alt="img1">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Pastries</h6>
+              <div class="price-row">
+                <span class="price">$349</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/aef2fbe6-dabf-4bfb-99e7-940853ecd7f6 1.png" alt="img2">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Bread and Biscuits</h6>
+              <div class="price-row">
+                <span class="price">$747</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/ice cream,cake,yummy,ice cream… 1.png" alt="img3">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes Butter</h6>
+              <div class="price-row">
+                <span class="price">$658</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/04ec1000-7ead-4a2d-a7f2-07eeefb6f0a8 1.png" alt="img4">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Muffins & Cupcakes</h6>
+              <div class="price-row">
+                <span class="price">$566</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/Bite missing from a mini chocolate tart_ 1.png" alt="img5">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Pies & Tarts</h6>
+              <div class="price-row">
+                <span class="price">$445</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images//CHEESY SPINACH AND BACON FILLED PASTRIES… 1.png" alt="img6">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Savory Bakes</h6>
+              <div class="price-row">
+                <span class="price">$398</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/5a992a0e-6755-41f9-ba80-6cff07eada94 1.png" alt="img7">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Giftboxes & Hampers</h6>
+              <div class="price-row">
+                <span class="price">$776</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/Stock-Foto „Celebrating a special occasion with a… 1.png" alt="img8">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes Gold</h6>
+              <div class="price-row">
+                <span class="price">$849</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/43e4d4a8-c99f-4234-ade2-cb90e5f45566 1.png" alt="img9">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Vegan & Glutan-Free</h6>
+              <div class="price-row">
+                <span class="price">$658</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+    
+    <main id="cakeRow" class="col-lg-9" style="display: none;">
+      <div class="row g-4"  >
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/Honey Sponge Cake Recipe _ How to Make Honey Sponge Cake 1.png" alt="img1">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Sponge Cakes</h6>
+              <div class="price-row">
+                <span class="price">$349</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/This Lemon Cheesecake recipe is a decadent, creamy… 1.png" alt="img2">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Cheese Cakes</h6>
+              <div class="price-row">
+                <span class="price">$747</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/a4e46dc5-ea73-4ae6-b695-20db76717c28 1.png" alt="img3">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Celebration & birthday cakes</h6>
+              <div class="price-row">
+                <span class="price">$658</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/68a4f3a7-00db-4923-9339-e1f666d06a5e 1.png" alt="img4">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Cheesecakes</h6>
+              <div class="price-row">
+                <span class="price">$566</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/b20b2c22-d5ac-4f3b-adb7-bd5cc19a7490 1.png" alt="img5">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Sponge Cakes</h6>
+              <div class="price-row">
+                <span class="price">$445</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/61fe0155-361b-44de-90ca-d008e579fb82 1.png" alt="img6">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Tier Cakes</h6>
+              <div class="price-row">
+                <span class="price">$398</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/French Genoise Cake_ Fluffy Sponge Classic 1.png" alt="img7">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Cheesecakes</h6>
+              <div class="price-row">
+                <span class="price">$776</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/Stock-Foto „Celebrating a special occasion with a… 1.png" alt="img8">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Celebration Cakes</h6>
+              <div class="price-row">
+                <span class="price">$849</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/14e06c89-0504-403b-bc33-05eff44fe750 1.png" alt="img9">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Custom Layer Cakes</h6>
+              <div class="price-row">
+                <span class="price">$658</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <main id="cakeSelectRow" class="col-lg-9" style="display: none;">
+      <div class="row g-4"  >
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/0016ebb8-d67c-4e97-88ae-fefa8abda763 1.png" alt="img1">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes browny</h6>
+              <div class="price-row">
+                <span class="price">$349</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/4f9a22fc-4880-4f7e-a176-69d3a666dfbb 1.png" alt="img2">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes milky</h6>
+              <div class="price-row">
+                <span class="price">$747</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/a4e46dc5-ea73-4ae6-b695-20db76717c28 1.png" alt="img3">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes Butter</h6>
+              <div class="price-row">
+                <span class="price">$658</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/fdd12c3c-6e35-447f-af5c-646d94dec5e4 1.png" alt="img4">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes choco</h6>
+              <div class="price-row">
+                <span class="price">$566</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/0d78430b-8a78-4ec5-bde9-79851bef9a29 1.png" alt="img5">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes forest</h6>
+              <div class="price-row">
+                <span class="price">$445</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/ice cream,cake,yummy,ice cream… 1.png" alt="img6">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes surfi</h6>
+              <div class="price-row">
+                <span class="price">$398</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/77d88fff-4eb0-4ab6-8982-cf693f719688 1.png" alt="img7">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes made</h6>
+              <div class="price-row">
+                <span class="price">$776</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/Stock-Foto „Celebrating a special occasion with a… 1.png" alt="img8">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes Gold</h6>
+              <div class="price-row">
+                <span class="price">$849</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-lg-4 col-md-6">
+          <div class="product-card">
+            <div class="img-wrap">
+              <img src="images/61fe0155-361b-44de-90ca-d008e579fb82 1.png" alt="img9">
+              <div class="wishlist"><i class="bi bi-heart fs-3"></i>
+            <span class="dot"></span></div>
+            </div>
+            <div class="product-info">
+              <h6>Birthday Cakes spicy</h6>
+              <div class="price-row">
+                <span class="price">$658</span>
+                <button class="add-btn fs-4" onclick="window.location.href='cart.html'">Add <i class="bi bi-bag" style="color: red;"></i></button>
+              </div>
+              <a href="cart.html" class="buy-now">Buy now</a>
+            </div>
+          </div>
+        </div>
+
+       </div>
+    </main>
+   </div>
+</div>
+
+<script>
+    document.querySelectorAll(".wishlist").forEach(icon => {
+    icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".dot");
+        dot.style.display = (dot.style.display === "block") ? "none" : "block";
+    });
+    });
+
+    document.getElementById("categorySubmit").addEventListener("click", () => {
+    const categoryBox = document.getElementById("categoryBox");
+    const cakesBox = document.getElementById("cakesBox");
+
+    if (categoryBox.style.display !== "none") {
+        
+        const selected = document.querySelector(".categoryOpt:checked");
+        if (!selected) return alert("Please select at least one category");
+
+        categoryBox.style.display = "none";
+        cakesBox.style.display = "block";
+        document.getElementById("categoryHeading").style.display="none";
+        document.getElementById("cakeHeading").style.display = "block";
+        document.getElementById("categoryRow").style.display="none";
+        document.getElementById("cakeRow").style.display = "block";
+    } else {
+    
+        const selected = document.querySelector(".cakesOpt:checked");
+        if (!selected) return alert("Please select at least one cake type");
+
+        cakesBox.style.display = "none";
+        categoryBox.style.display = "block";
+        document.getElementById("categoryHeading").style.display="none";
+        document.getElementById("cakeHeading").style.display = "none";
+        document.getElementById("cakeSelect").style.display="block"
+        document.getElementById("categoryRow").style.display="none";
+        document.getElementById("cakeRow").style.display = "none";
+        document.getElementById("cakeSelectRow").style.display = "block";
+        document.getElementById("categorySec").style.display="none";
+        document.getElementById("cakeSec").style.display="block";
+    }
+    });
+</script>
+
+<footer class="footer-section py-5">
+  <div class="container-fluid">
+
+    <div class="row align-items-start">
+
+      <div class="col-md-2 text-center text-md-start mb-4">
+        <div class="footer-logo-circle d-flex justify-content-center align-items-center">
+          <h2 class="footer-logo-text">Bakery</h2>
+        </div>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Customer service</h5>
+        <ul class="footer-list">
+          <li>My Account</li>
+          <li>Checkup</li>
+          <li>FAQ</li>
+          <li>Return</li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Company</h5>
+        <ul class="footer-list">
+          <li>About us</li>
+          <li>Blogs</li>
+          <li>Contact us</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Our information</h5>
+        <ul class="footer-list">
+          <li>Privacy</li>
+          <li>Terms & Conditions</li>
+          <li>Customer Feedback</li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4 mt-4">
+        <ul class="footer-list">
+          <li class="mb-3">Mobile: 123-456-789</li>
+          <li class="mb-3">Email: Email_Bakery@gmail.com</li>
+          <li>Address: 12, North City-001</li>
+        </ul>
+        <div class="social-icons mt-4 text-center">
+            <i class="bi bi-whatsapp"></i>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-instagram"></i>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="text-center mt-4 small fw-semibold">
+      © 2025 Bakery.co. All rights reserved.
+      <br>
+      <a href="#" class="footer-link">Terms & Conditions</a> |
+      <a href="#" class="footer-link">Privacy Policy</a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+.call{
+    animation: colorChange 1.5s infinite alternate;
+}
+
+@keyframes colorChange {
+    from {
+        color: black;
+    }
+    to {
+        color: rgb(33, 226, 33);
+    }
+}
+
+.logo-text, .footer-logo-text{
+    animation: color 1.5s infinite alternate;
+}
+
+    @keyframes color {
+    from {
+        color: #c49a6c;
+    }
+    to {
+        color: orangered;
+    }
+}
+
+.shop-btn{
+    animation: border 1.5s infinite alternate;
+}
+
+    @keyframes border {
+    from {
+        border-color: #e0a469;
+    }
+    to {
+        border-color: orangered;
+    }
+}
+
+.heart{
+    font-size: 2.5rem;
+    cursor: pointer;
+    position: relative;
+}
+.cart{
+    font-size: 2.5rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.bell{
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+.notify-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    display: none;
+}
+.notify-dot1 {
+    position: absolute;
+    top: 8px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    display: none;
+}
+
+.moving-heading {
+    animation: slideInOut 1s ease-in-out infinite;
+}
+
+@keyframes slideInOut {
+    0% {
+        transform: translateX(-40px);
+    
+    }
+    100% {
+        transform: translateX(40px);
+    }
+}
+
+.category-img{
+    animation: opacity 1.5s infinite;
+}
+@keyframes opacity{
+    0%, 100% {
+        filter:opacity(0.8);
+    }
+    50% {
+        filter: opacity(1);
+    }
+}
+
+.txt-clr{
+    animation: colors 1.5s infinite alternate;
+}
+
+@keyframes colors {
+    from {
+        color: black;
+    }
+    to {
+        color: rgb(33, 226, 33);
+    }
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 200px;
+    right: 20px;
+    width: 260px;
+    display: none;
+    border: 1px solid #000;
+    background: white;
+    padding: 10px;
+    z-index: 9999;
+}
+.profile-dropdown button {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+}
+.profile-dropdown button:hover {
+    background: #d7b48a;
+    color: black;
+}

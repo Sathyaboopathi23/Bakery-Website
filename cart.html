@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Website</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="home.css">
+<style>
+    body {
+        background: #fff7f5;
+    }
+    .cart-header {
+        background-color: #D8B289;
+        border-radius: 5px;
+    }
+
+    .cart-header h5 {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .product-img {
+        width: 170px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .cart-row {
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .cake-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .quantity-box {
+        border: 1px solid #000;
+        padding: 5px 15px;
+        border-radius: 25px;
+    }
+
+    .qty-btn {
+        background: none;
+        border: none;
+        font-size: 28px;
+        width: 35px;
+        font-weight: bold;
+    }
+
+    .qty-number {
+        margin: 0 15px;
+        font-size: 25px;
+    }
+
+    .price {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #00a000;
+    }  
+
+    .order-card {
+        background: white;
+        border-radius: 12px;
+        border: 2px solid #e6d6c7;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        font-size: 18px;
+    }
+
+    .summary-row.total {
+        font-size: 22px;
+        font-weight: 600;
+    }
+    
+    .pay-btn {
+        height: 55px;
+        font-size: 18px;
+        border-radius: 15px;
+    }
+
+    .coupon-input {
+        border-radius: 50px;
+        padding: 12px 25px;
+        width: 260px;
+        border: 2px solid #d4c0ab;
+        font-size: 18px;
+    }
+
+    .apply-btn {
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-size: 18px;
+        background: #d8b28c;
+        color: black;
+    }
+
+    .clear-cart {
+        font-size: 20px;
+        color: #c77474;
+        border-bottom: 2px solid #000;
+        padding-bottom: 4px;
+    }
+</style>
+</head>
+<body>
+
+<div class="top-bar d-flex justify-content-between align-items-center px-4 py-2">
+    <p class="mb-0">Free Deliver Above 999</p>
+    <p class="mb-0">Get 25% Off for first order</p>
+    <p class="mb-0 call">Call-123-456-789</p>
+</div>
+
+<nav class="navbar bg-white py-3 px-3" style="border-top: 2px solid black;border-bottom: 2px solid black;">
+    <div class="container-fluid d-flex justify-content-between ">
+
+        <a class="navbar-brand " href="#">
+            <div class="logo-circle d-flex justify-content-center align-items-center">
+                <span class="logo-text">Bakery</span>
+            </div>
+        </a>
+
+        <div class="d-flex" style="flex-direction: column;">
+            <form class="mt-3 mb-3">
+                <div class="input-group search-wrapper mx-auto">
+                    <input type="text" class="form-control search-box" placeholder="Search product">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </form>
+
+            <ul class="nav justify-content-center menu-items">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="category.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+            </ul>
+        </div>
+        <div class="d-flex justify-content-center align-items-center">
+            <img src="images/pexels-cristian-rojas-8446838.png" alt="" style="width: 80px;margin-right: 20px;cursor: pointer;" id="profileIcon">
+            <i class="bi bi-heart heart me-3" onclick="window.location.href='wishlist.html'"><span class="notify-dot"></span></i>
+            <i class="bi bi-cart cart me-3" onclick="window.location.href='cart.html'"><span class="notify-dot1"></span></i>
+            <i class="bi bi-bell bell" onclick="window.location.href='home.html'"></i>
+        </div>
+    </div>
+</nav>
+
+<div class="profile-dropdown" id="profileDropdown">
+  <h5 class="mb-3">My Accounts</h5>
+  <button onclick="goPersonal()">Personal Information</button>
+  <button onclick="window.location.href='myOrder.html'">My Order</button>
+  <button onclick="window.location.href='track.html'">Tracking Order</button>
+  <button onclick="window.location.href='password.html'">Password Manager</button>
+  <button onclick="window.location.href='logout.html'">Logout</button>
+</div>
+
+<script>
+ 
+   document.querySelectorAll(".heart").forEach(icon => {
+        icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".notify-dot");
+        dot.style.display = dot.style.display === "block" ? "none" : "block";
+    });
+    });
+
+    document.querySelectorAll(".cart").forEach(icon => {
+        icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".notify-dot1");
+        dot.style.display = dot.style.display === "block" ? "none" : "block";
+    });
+    });
+
+    if (window.location.pathname.includes("cart.html")) {
+        const cartIcon = document.querySelector(".cart");
+        if (cartIcon) {
+            const dot = cartIcon.querySelector(".notify-dot1");
+
+            dot.style.display = "block";
+        }
+    }
+
+    if (window.location.pathname.includes("wishlist.html")) {
+        const heartIcon = document.querySelector(".heart");
+        if (heartIcon) {
+            const dot = heartIcon.querySelector(".notify-dot");
+
+            dot.style.display = "block";
+        }
+    }
+    document.getElementById("profileIcon").addEventListener("click", () => {
+        document.getElementById("profileDropdown").style.display =
+        document.getElementById("profileDropdown").style.display === "block"
+        ? "none"
+        : "block";
+    });
+
+    document.addEventListener("click", (event) => {
+        const dropdown = document.getElementById("profileDropdown");
+        const icon = document.getElementById("profileIcon");
+
+        if (dropdown.style.display === "block" &&
+            !dropdown.contains(event.target) &&
+            !icon.contains(event.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+
+    function goPersonal() {
+        window.location.href = "profile.html";
+    }
+</script>
+
+<div class="container p-0 mt-4">
+
+    <div class="row cart-header text-center py-4">
+        <div class="col-3"><h5>Product</h5></div>
+        <div class="col-3"><h5>Names</h5></div>
+        <div class="col-3"><h5>Quantity</h5></div>
+    </div>
+
+    <div class="row align-items-center cart-row py-4">
+
+        <div class="col-md-3 text-center">
+            <img src="images/0016ebb8-d67c-4e97-88ae-fefa8abda763 2.png" class="product-img">
+        </div>
+
+        <div class="col-md-3">
+            <h4 class="cake-name">Birthday Browny Mac</h4>
+        </div>
+
+        <div class="col-md-3 d-flex justify-content-center align-items-center">
+
+            <div class="quantity-box d-flex align-items-center">
+                <button class="qty-btn">-</button>
+                <span class="qty-number">1</span>
+                <button class="qty-btn">+</button>
+            </div>
+        </div>
+
+        <div class="col-md-3"><h4 class="price">₹850</h4></div>
+    </div>
+</div>
+
+<div class="container py-5">
+
+    <div class="row align-items-start">
+
+        <div class="col-md-4">
+            <div class="order-card shadow-sm p-4">
+                <h3 class="fw-bold mb-4">Order Summary</h3>
+
+                <div class="summary-row">
+                    <span class="label">Items</span>
+                    <span class="value">1</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Subtotal</span>
+                    <span class="value">Rs.1000</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Shipping</span>
+                    <span class="value">Rs.00.0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Taxes</span>
+                    <span class="value">Rs.00.0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Coupen Discount</span>
+                    <span class="value">Rs.150</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-row total">
+                    <span class="label">Total</span>
+                    <span class="value text-success">₹850</span>
+                </div>
+
+                <button class="btn btn-dark pay-btn w-100 mt-3" onclick="window.location.href='billDetail.html'">Proceed to checkout</button>
+            </div>
+        </div>
+
+        <div class="col-md-8 d-flex  align-items-start justify-content-center" style="margin-top: 100px;">
+
+            <input type="text" class="form-control coupon-input" placeholder="Coupen code">
+            <button class="btn apply-btn ms-3">Apply coupen</button>
+            <span class="clear-cart ms-3">Clear Shopping cart</span>
+        </div>
+    </div>
+</div>
+
+<footer class="footer-section py-5">
+  <div class="container-fluid">
+
+    <div class="row align-items-start">
+
+      <div class="col-md-2 text-center text-md-start mb-4">
+        <div class="footer-logo-circle d-flex justify-content-center align-items-center">
+          <h2 class="footer-logo-text">Bakery</h2>
+        </div>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Customer service</h5>
+        <ul class="footer-list">
+          <li>My Account</li>
+          <li>Checkup</li>
+          <li>FAQ</li>
+          <li>Return</li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Company</h5>
+        <ul class="footer-list">
+          <li>About us</li>
+          <li>Blogs</li>
+          <li>Contact us</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Our information</h5>
+        <ul class="footer-list">
+          <li>Privacy</li>
+          <li>Terms & Conditions</li>
+          <li>Customer Feedback</li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4 mt-4">
+        <ul class="footer-list">
+          <li class="mb-3">Mobile: 123-456-789</li>
+          <li class="mb-3">Email: Email_Bakery@gmail.com</li>
+          <li>Address: 12, North City-001</li>
+        </ul>
+        <div class="social-icons mt-4 text-center">
+            <i class="bi bi-whatsapp"></i>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-instagram"></i>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="text-center mt-4 small fw-semibold">
+      © 2025 Bakery.co. All rights reserved.
+      <br>
+      <a href="#" class="footer-link">Terms & Conditions</a> |
+      <a href="#" class="footer-link">Privacy Policy</a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

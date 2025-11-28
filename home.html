@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Website</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<div class="top-bar d-flex justify-content-between align-items-center px-4 py-2">
+    <p class="mb-0">Free Deliver Above 999</p>
+    <p class="mb-0">Get 25% Off for first order</p>
+    <p class="mb-0 call">Call-123-456-789</p>
+</div>
+
+<nav class="navbar bg-white py-3 px-3" style="border-top: 2px solid black;border-bottom: 2px solid black;">
+    <div class="container-fluid d-flex justify-content-between ">
+
+        <a class="navbar-brand " href="#">
+            <div class="logo-circle d-flex justify-content-center align-items-center">
+                <span class="logo-text">Bakery</span>
+            </div>
+        </a>
+
+        <div class="d-flex" style="flex-direction: column;">
+            <form class="mt-3 mb-3">
+                <div class="input-group search-wrapper mx-auto">
+                    <input type="text" class="form-control search-box" placeholder="Search product">
+                   <i class="bi bi-search search-icon"></i>
+                </div>
+            </form>
+
+            <ul class="nav justify-content-center menu-items">
+                <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="category.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+            </ul>
+        </div>
+        <div class="d-flex justify-content-center align-items-center">
+            <img src="images/pexels-cristian-rojas-8446838.png" alt="" style="width: 80px;margin-right: 20px;cursor: pointer;" id="profileIcon">
+            <i class="bi bi-heart heart me-3" onclick="window.location.href='wishlist.html'"><span class="notify-dot"></span></i>
+            <i class="bi bi-cart cart me-3" onclick="window.location.href='cart.html'"><span class="notify-dot1"></span></i>
+            <i class="bi bi-bell bell" onclick="window.location.href='home.html'"></i>
+        </div>
+    </div>
+</nav>
+
+<div class="profile-dropdown" id="profileDropdown">
+  <h5 class="mb-3">My Accounts</h5>
+  <button onclick="goPersonal()">Personal Information</button>
+  <button onclick="window.location.href='myOrder.html'">My Order</button>
+  <button onclick="window.location.href='track.html'">Tracking Order</button>
+  <button onclick="window.location.href='password.html'">Password Manager</button>
+  <button onclick="window.location.href='logout.html'">Logout</button>
+</div>
+
+<script>
+
+    document.querySelectorAll(".heart").forEach(icon => {
+        icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".notify-dot");
+        dot.style.display = dot.style.display === "block" ? "none" : "block";
+    });
+    });
+
+    document.querySelectorAll(".cart").forEach(icon => {
+        icon.addEventListener("click", () => {
+        const dot = icon.querySelector(".notify-dot1");
+        dot.style.display = dot.style.display === "block" ? "none" : "block";
+    });
+    });
+
+    if (window.location.pathname.includes("cart.html")) {
+        const cartIcon = document.querySelector(".cart");
+        if (cartIcon) {
+            const dot = cartIcon.querySelector(".notify-dot1");
+
+            dot.style.display = "block";
+        }
+    }
+
+    if (window.location.pathname.includes("wishlist.html")) {
+        const heartIcon = document.querySelector(".heart");
+        if (heartIcon) {
+            const dot = heartIcon.querySelector(".notify-dot");
+
+            dot.style.display = "block";
+        }
+    }
+
+    document.getElementById("profileIcon").addEventListener("click", () => {
+        document.getElementById("profileDropdown").style.display =
+        document.getElementById("profileDropdown").style.display === "block"
+        ? "none"
+        : "block";
+    });
+
+    document.addEventListener("click", (event) => {
+        const dropdown = document.getElementById("profileDropdown");
+        const icon = document.getElementById("profileIcon");
+
+        if (dropdown.style.display === "block" &&
+            !dropdown.contains(event.target) &&
+            !icon.contains(event.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+
+    function goPersonal() {
+        window.location.href = "profile.html";
+    }
+</script>
+
+<section class="py-3 px-5">
+    <h2 style="text-align: center;font-size: 3rem;font-weight: bold;margin: 50px auto;">Baked Fresh Loved Always</h2>
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-md-7">
+
+             <p class="fs-1 my-5"><span style="color: #e0a469;">Start your day</span> with the comforting aroma <br>of frehsly baked delights</p>
+             <p class="fs-2 my-5">At our bakery, every loaf, pastry and cake is crafted with premium ingredients and heartfelt passion.</p>
+             <p class="fs-1 my-5">Discover The joy of <br><span style="color: #e0a469;">Baked with love, served with a smile</span></p>
+
+                <div class="my-4 d-flex align-items-center">
+                    <button class="btn shop-btn me-4">Shop Now</button>
+                    <a href="#" class="enquiry-link">Enquiry</a>
+                </div>
+
+                <div class="d-flex align-items-center mt-5">
+
+                    <div class="users-stack d-flex">
+                        <img src="https://randomuser.me/api/portraits/women/71.jpg" class="user-img">
+                        <img src="https://randomuser.me/api/portraits/women/15.jpg" class="user-img">
+                        <img src="https://randomuser.me/api/portraits/men/60.jpg" class="user-img">
+                        <img src="https://randomuser.me/api/portraits/men/33.jpg" class="user-img">
+                        <div class="user-img more">+</div>
+                    </div>
+
+                    <div class="ms-3">
+                        <h6 class="fw-bold mb-0">4.9k Ratings+</h6>
+                        <small style="color: black;">Trusted by 50k customers</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-5 text-end">
+                <img src="images/1aad7682-0a90-4b6a-9727-9d633770dbcb-removebg-preview 1.png" class="chef-img img-fluid">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="container-fluid my-5">
+    <h2 class="text-center fs-1 fw-bold my-5">Find Your categories</h2>
+    <h1 class="text-center fw-bold my-5 moving-heading" style="font-size: 3rem;word-spacing: 20px;">
+        SEASON <span style="color: #ff6347;">Bakery</span> 
+        GET <span style="color: #00c400;">30%</span> OFF
+    </h1>
+
+    <div class="row justify-content-center mt-5">
+
+        <div class="col-md-4 d-flex justify-content-center my-3">
+            <div class="category-box">
+                <img src="images/Group 30859.png" class="img-fluid category-img">
+                <div class="category-title">Cakes</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 d-flex justify-content-center my-3">
+            <div class="category-box">
+                <img src="images/Frame 427318917.png" class="img-fluid category-img">
+                <div class="category-title">Cookies & Biscuits</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 d-flex justify-content-center my-3">
+            <div class="category-box">
+                <img src="images/Group 30860.png" class="img-fluid category-img">
+                <div class="category-title">Breads</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<section style="margin: 100px auto;">
+    <div class="container-fluid p-5">
+        <div class="row">
+            <div class="col-md-7 ">
+                <h2 class="text-center" style="font-size: 3rem;font-weight: bold;margin: 50px auto;">About Us</h2>
+                <p class="text-center fs-3 txt-clr">Crafting Sweet Moments One Bake at a Time</p>
+                <p class="fs-3" style="margin: 75px auto;color: black;">At <span style="font-family: 'Pacifico', cursive;color:orangered;">Bakery</span> we believe baking is more than just a recipe - it's an emotion. From our cozy kitchen to your table, each treat is baked with love passion and a pinch of perfection.</p>
+                <p class="fs-3 " style="color: black;">We started our journey with a simple idea: to spread happiness through the aroma of freshly baked goodies. Every cake croissant and cookie we make reflects our commitment to quality ingredients traditional methods, and innovative flavors that keep you coming back for more.</p>
+            </div>
+            <div class="col-md-5 text-center">
+                <img src="images/5949fa08-dbf2-423c-b74a-08f5fa210ebc-removebg-preview 1.png" alt="" class="chef-img img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section py-5">
+    <div class="container">
+
+        <h2 class="text-center faq-title mb-5">Frequently Asked Questions</h2>
+
+        <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item custom-acc">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed custom-btn" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#faq1">
+                        1. Do you bake fresh every day?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse">
+                    <div class="accordion-body custom-body">
+                        Yes! All our products are freshly baked every morning using 
+                        high-quality ingredients. We believe in delivering warm, 
+                        delicious treats straight from our oven to your hands.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item custom-acc">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed custom-btn" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#faq2">
+                        2. Do you offer custom cakes for special occasions?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse">
+                    <div class="accordion-body custom-body">
+                        Delivery times vary based on your location and the product 
+                        availability. Most orders are delivered within 5–10 business 
+                        days. Custom-made items may take longer.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item custom-acc">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed custom-btn"
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#faq3">
+                        3. Can I pre-order for a specific date?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse">
+                    <div class="accordion-body custom-body">
+                        Yes, we accept pre-orders for specific dates. You can schedule 
+                        your delivery or pickup in advance through our website or by 
+                        calling our store.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="order" style="margin: 75px auto;">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-md-4 d-flex justify-content-center align-items-center">
+                <div>
+                <img src="images/pAY.png" alt="shipping img">
+                </div>
+                <div style="margin-left: 10px;">
+                    <h5>Free shipping</h5>
+                    <p>free shipping on all your order</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex justify-content-center align-items-center">
+                <div>
+                <img src="images/kkll.png" alt="secure payment">
+                </div>
+                <div style="margin-left: 10px;">
+                    <h5>Secure Payment</h5>
+                    <p>We ensure your money is safe</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex justify-content-center align-items-center">
+                <div>
+                <img src="images/pexels-cottonbro-cg-studio-70588080-8832724.png" alt="customer support">
+                </div>
+                <div style="margin-left: 10px;">
+                    <h5>24/7 Customer support</h5>
+                    <p>instant access to success</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-section py-5">
+  <div class="container-fluid">
+
+    <div class="row align-items-start">
+
+      <div class="col-md-2 text-center text-md-start mb-4">
+        <div class="footer-logo-circle d-flex justify-content-center align-items-center">
+          <h2 class="footer-logo-text">Bakery</h2>
+        </div>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Customer service</h5>
+        <ul class="footer-list">
+          <li>My Account</li>
+          <li>Checkup</li>
+          <li>FAQ</li>
+          <li>Return</li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Company</h5>
+        <ul class="footer-list">
+          <li>About us</li>
+          <li>Blogs</li>
+          <li>Contact us</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-4">
+        <h5 class="footer-heading">Our information</h5>
+        <ul class="footer-list">
+          <li>Privacy</li>
+          <li>Terms & Conditions</li>
+          <li>Customer Feedback</li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4 mt-4">
+        <ul class="footer-list">
+          <li class="mb-3">Mobile: 123-456-789</li>
+          <li class="mb-3">Email: Email_Bakery@gmail.com</li>
+          <li>Address: 12, North City-001</li>
+        </ul>
+        <div class="social-icons mt-4 text-center">
+            <i class="bi bi-whatsapp"></i>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-instagram"></i>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="text-center mt-4 small fw-semibold">
+      © 2025 Bakery.co. All rights reserved.
+      <br>
+      <a href="#" class="footer-link">Terms & Conditions</a> |
+      <a href="#" class="footer-link">Privacy Policy</a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
